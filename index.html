@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0F2A4A"><meta name="robots" content="noindex"><title>AK CRM</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F2A4A;font-family:system-ui,sans-serif;padding:20px}.c{background:#fff;border-radius:16px;padding:28px 22px;width:100%;max-width:340px;text-align:center}h1{margin:0 0 6px;color:#0F2A4A;font-size:22px}p{margin:0 0 16px;color:#64748B;font-size:14px}input{width:100%;padding:13px;border:1px solid #CBD5E1;border-radius:10px;font-size:16px}button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-size:16px;font-weight:600}#e{color:#B91C1C;font-size:13px;min-height:18px;margin-top:8px}</style></head>
+<body><div class="c"><h1>AK CRM</h1><p>Enter password</p><input id="p" type="password" autocomplete="current-password" autofocus><div id="e"></div><button id="b">Unlock</button></div>
+<script>
+var H='5b12a61324ddafd0e4b2fedaa5b55c822bdadab2f79cac94e257528e4ecaa7d7',U='https://script.google.com/macros/s/AKfycby0GDNY5_0f6ai94hHd5ka_58adkoi9_7MgMgv1zS06-z5U_WsYeq2jVL1LDwrar-hdVA/exec';
+async function h(s){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('akcrm|'+s));return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function go(){location.replace(U)}
+try{if(localStorage.getItem('akpw')===H){go()}}catch(e){}
+async function t(){var v=document.getElementById('p').value;if(await h(v)===H){try{localStorage.setItem('akpw',H)}catch(e){}go()}else{document.getElementById('e').textContent='Wrong password'}}
+document.getElementById('b').onclick=t;document.getElementById('p').addEventListener('keydown',function(e){if(e.key==='Enter')t()});
+</script></body></html>
