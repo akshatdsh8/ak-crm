@@ -6,7 +6,7 @@
 <div id="a"><h1>AK</h1><p>Enter password</p><input id="p" type="password" autocomplete="current-password"><div id="e"></div><button id="b">Unlock</button></div>
 <div id="d" class="h"><h1>AK</h1><p>Unlocked</p><button id="o">Open CRM</button><button id="i" class="g h">Install AK as an app</button></div></div>
 <script>
-var H='5b12a61324ddafd0e4b2fedaa5b55c822bdadab2f79cac94e257528e4ecaa7d7',U='https://script.google.com/macros/s/AKfycby0GDNY5_0f6ai94hHd5ka_58adkoi9_7MgMgv1zS06-z5U_WsYeq2jVL1LDwrar-hdVA/exec',dp=null;
+var H='5b12a61324ddafd0e4b2fedaa5b55c822bdadab2f79cac94e257528e4ecaa7d7',U='https://script.google.com/macros/s/AKfycby0GDNY5_0f6ai94hHd5ka_58adkoi9_7MgMgv1zS06-z5U_WsYeq2jVL1LDwrar-hdVA/exec?authuser=akshatdsh8@gmail.com',dp=null;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.getElementById('i').classList.remove('h')});
 async function h(s){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('akcrm|'+s));return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
@@ -20,3 +20,4 @@ document.getElementById('b').onclick=t;document.getElementById('p').addEventList
 document.getElementById('o').onclick=go;
 document.getElementById('i').onclick=function(){if(dp){dp.prompt()}};
 </script></body></html>
+
